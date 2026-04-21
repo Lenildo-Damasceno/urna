@@ -1,0 +1,241 @@
+/* ── Reset e base ─────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  user-select: none; /* Impede seleção de texto na urna */
+}
+
+/* ── Container principal ──────────────────────────────────────────────────── */
+.urna-container {
+  display: flex;
+  background-color: #dbdfe0;
+  border: 2px solid #555;
+  box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  gap: 20px;
+}
+
+/* ── Tela ─────────────────────────────────────────────────────────────────── */
+.screen {
+  width: 500px;
+  height: 420px;
+  background-color: #f5f5f5;
+  border: 10px solid #c0c0c0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cada "página" da tela — só a .active é exibida */
+.screen-content {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+}
+
+.screen-content.active {
+  display: flex;
+}
+
+/* ── Tela inicial ─────────────────────────────────────────────────────────── */
+#initial-screen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ── Tela do candidato ────────────────────────────────────────────────────── */
+#candidate-screen {
+  justify-content: space-between;
+}
+
+.candidate-info {
+  flex-basis: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.candidate-photo {
+  flex-basis: 35%;
+  border: 1px solid #000;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#candidate-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  visibility: hidden; /* Escondido até ter candidato */
+}
+
+#candidate-photo.visible {
+  visibility: visible;
+}
+
+/* Boxes dos dígitos digitados */
+.number-inputs {
+  margin: 10px 0;
+}
+
+.number-box {
+  display: inline-block;
+  width: 40px;
+  height: 50px;
+  border: 2px solid #000;
+  margin-right: 10px;
+  font-size: 30px;
+  text-align: center;
+  line-height: 50px;
+}
+
+/* ── Tela FIM ─────────────────────────────────────────────────────────────── */
+#end-screen {
+  justify-content: center;
+  align-items: center;
+}
+
+.fim {
+  font-size: 100px;
+  font-weight: bold;
+}
+
+/* ── Telas BRANCO e NULO ──────────────────────────────────────────────────── */
+#blank-screen,
+#null-screen {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animação de piscar para voto em branco */
+.blink {
+  animation: blink-animation 1s steps(2, start) infinite;
+}
+
+@keyframes blink-animation {
+  to { visibility: hidden; }
+}
+
+/* ── Tela de resultados ───────────────────────────────────────────────────── */
+#results-screen {
+  background-color: #f5f5f5;
+  z-index: 10;
+}
+
+.results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.results-container h2 {
+  text-align: center;
+}
+
+#results-output {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 14px;
+  background: #eee;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ── Toast de erro inline (substitui alert()) ─────────────────────────────── */
+.error-toast {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #c0392b;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 20;
+  text-align: center;
+  max-width: 90%;
+}
+
+.error-toast.hidden {
+  display: none;
+}
+
+/* ── Rodapé da tela ───────────────────────────────────────────────────────── */
+.screen-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #c0c0c0;
+  padding: 8px 20px;
+  border-top: 2px solid #555;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ── Teclado ──────────────────────────────────────────────────────────────── */
+.keypad {
+  width: 280px;
+  background-color: #4a4a4a;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Grade 3×3 + tecla 0 centralizada */
+.numeric-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.numeric-keys button:last-child {
+  grid-column: 2 / 3; /* Centraliza o 0 */
+}
+
+/* Botões de ação na parte inferior do teclado */
+.action-keys {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+/* Estilo base dos botões */
+.key-btn {
+  height: 50px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #f0f0f0;
+  background-color: #333;
+  border: 1px solid #222;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.key-btn:active {
+  background-color: #555;
+}
+
+/* Cores dos botões de ação */
+.action-branco   { background-color: #f5f5f5; color: #333; }
+.action-corrige  { background-color: #f0a500; color: #333; }
+.action-confirma { background-color: #4caf50; color: #fff; }
+.action-results  { background-color: #1565c0; color: #fff; }

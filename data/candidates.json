@@ -1,0 +1,17 @@
+{
+  "13": {
+    "name": "EMANUEL",
+    "party": "PT",
+    "photo": "../../assets/images/lula.jpg"
+  },
+  "22": {
+    "name": "LENILDO",
+    "party": "PL",
+    "photo": "../../assets/images/bolsonaro.jpg"
+  },
+  "50": {
+    "name": "CANDIDATO TESTE",
+    "party": "PSOL",
+    "photo": ""
+  }
+}
